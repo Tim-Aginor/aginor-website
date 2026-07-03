@@ -1,0 +1,29 @@
+# Aginor
+
+> Aginor generates synthetic test data that is correct by construction: documents for testing AI extraction pipelines and Okta System Log scenarios for testing detections and AI SOC agents. Ground truth is written in the same pass that generates the data, so labels are exact, nothing is derived from customer data, and every re-run is identical.
+
+Key facts:
+
+- Document verticals: insurance (SOVs, loss runs, 19 ACORD forms, dec pages, full submission packets; 82 carrier templates, 56 visual variants, 65 adversarial patterns) and healthcare (EOBs, CMS-1500s, UB-04s, remittances).
+- Security logs: 42 Okta System Log scenarios across four categories, each mapped to MITRE ATT&CK. About 50,000 events per stream, attacks under 0.2% of volume, 33 false-positive patterns, investigation questions and answers as the ground truth.
+- Difficulty is a config value, from clean digital output up to adversarial tiers that break frontier models. The public Nightmare extraction test documents this: 148 adversarial insurance documents across 5 difficulty tiers, tested against 5 frontier models.
+- Ground truth ships at the document, field, and bounding-box level for documents, and as answer keys for log streams. Generation is deterministically seeded, so the same seed always produces the same output.
+- Workflow: email one hard document and get up to 20 labeled variants back in about 48 hours. No forms. Contact: tim@aginor.ai. Founder: Tim Michaud, previously staff security engineer at Moveworks (acquired by ServiceNow).
+
+## Products
+
+- [Home](https://www.aginor.ai/): what Aginor generates, how the workflow works, and where the engine is deep
+- [Insurance test data](https://www.aginor.ai/insurance/): SOVs, loss runs, ACORD forms, and full submissions for carriers, MGAs, and IDP teams
+- [Healthcare test data](https://www.aginor.ai/healthcare/): EOBs, CMS-1500s, UB-04s, and remittances for RCM teams, never derived from customer data
+- [Security log test data](https://www.aginor.ai/security-logs/): Okta System Log attack scenarios with false-positive noise and answer keys for detection and AI SOC teams
+
+## Research
+
+- [Nightmare extraction test](https://www.aginor.ai/extraction-test/): five frontier models on 148 adversarial insurance documents; GPT-5.4 and GPT-5.5 hallucinate numeric values at 2 to 3 times the rate of Anthropic and Google models at matched default effort
+- [Methodology](https://www.aginor.ai/extraction-test-methodology/): how the Nightmare numbers are made, including universe construction, tolerance, the recall view, and the v0 to v1 fixes
+- [Anthropic loss-run finding](https://www.aginor.ai/anthropic-loss-runs/): Opus 4.7 and Sonnet 4.6 fabricate non-zero reserves for closed claims at 3 to 5x the rate of the other frontier models on the hardest packets
+
+## External
+
+- [Nightmare dataset on HuggingFace](https://huggingface.co/datasets/TimAginor/nightmare-extraction-test): the documents, ground truth, and per-model outputs
+- [Scoring code on GitHub](https://github.com/Tim-Aginor/nightmare-extraction-test): reproduce the numbers from the public corpus
