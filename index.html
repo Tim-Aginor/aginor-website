@@ -84,7 +84,7 @@
           <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Doc%20for%20variants&body=Hi%20Tim%2C%0A%0AI'd%20like%20to%20send%20a%20doc%20for%20variants.%0A%0ADoc%20type%20%2F%20use%20case%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-primary">Email one hard document</a>
           <a href="/extraction-test/" class="btn btn-ghost">See the extraction test</a>
         </div>
-        <p class="hero-aside">No forms. Send a doc and get up to 20 labeled variants back in about 48 hours. Security logs start from the <a href="/security-logs/">scenario catalog</a>.</p>
+        <p class="hero-aside">No forms. Send a doc to <a href="mailto:tim@aginor.ai">tim@aginor.ai</a> and get up to 20 labeled variants back in about 48 hours. Security logs start from the <a href="/security-logs/">scenario catalog</a>.</p>
       </div>
       <figure class="pack">
         <div class="stamp" aria-hidden="true">Ground truth attached</div>
@@ -188,7 +188,7 @@
     <div class="pathways">
       <a href="/insurance/" class="pathway" data-tab="File &middot; Insurance">
         <h3>Insurance carriers and MGAs</h3>
-        <p>SOVs, loss runs, ACORD forms, and full submission packets. 82 carrier templates, 19 ACORD forms, 65 adversarial patterns, with ground truth at the document, field, and bounding-box level.</p>
+        <p>SOVs, loss runs, ACORD forms, and full submission packets. 84 carrier templates, 19 ACORD forms, 65 adversarial patterns, with ground truth at the document, field, and bounding-box level.</p>
         <div class="doc-list">
           <span class="vtag">SOVs</span>
           <span class="vtag">Loss runs</span>
@@ -231,7 +231,7 @@
     <div class="proof">
       <div class="proof-inner">
         <h2>The difficulty dial goes further than you need.</h2>
-        <p>Difficulty is a config value. It starts at clean digital output and ends at the Nightmare tier: 148 adversarial insurance documents across 5 levels. On the clean tier, every frontier model we tested fabricates under 1% of numeric values. On the hardest tiers, every model climbs past 6% and the OpenAI flagships pass 17%. The documents, ground truth, and scoring code are public.</p>
+        <p>Difficulty is a config value. It starts at clean digital output and ends at the Nightmare tier: 148 adversarial insurance documents across 5 levels. On the clean tier, every frontier model we tested fabricates under 1% of numeric values. On the hardest tiers, every model climbs past 6% and the OpenAI flagships exceed 17%. The documents, ground truth, and scoring code are public.</p>
         <p>It also answers a fair question: why not generate synthetic docs with an LLM? Because hard cases have to stay internally consistent. Totals that reconcile, values that agree across a 30-document packet, labels that are actually correct. LLM generation can't hold that together. A fuzzing engine with correct-by-construction ground truth can.</p>
         <p>The security log engine runs on the same discipline: deterministic seeds, answer keys written with the stream, identical on every re-run.</p>
         <div class="proof-facts">

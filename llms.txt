@@ -4,7 +4,7 @@
 
 Key facts:
 
-- Document verticals: insurance (SOVs, loss runs, 19 ACORD forms, dec pages, full submission packets; 82 carrier templates, 56 visual variants, 65 adversarial patterns) and healthcare (EOBs, CMS-1500s, UB-04s, remittances).
+- Document verticals: insurance (SOVs, loss runs, 19 ACORD forms, dec pages, full submission packets; 84 carrier templates, 56 visual variants, 65 adversarial patterns) and healthcare (EOBs, CMS-1500s, UB-04s, remittances).
 - Security logs: 42 Okta System Log scenarios across four categories, each mapped to MITRE ATT&CK. About 50,000 events per stream, attacks under 0.2% of volume, 33 false-positive patterns, investigation questions and answers as the ground truth.
 - Difficulty is a config value, from clean digital output up to adversarial tiers that break frontier models. The public Nightmare extraction test documents this: 148 adversarial insurance documents across 5 difficulty tiers, tested against 5 frontier models.
 - Ground truth ships at the document, field, and bounding-box level for documents, and as answer keys for log streams. Generation is deterministically seeded, so the same seed always produces the same output.
