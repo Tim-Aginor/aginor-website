@@ -13,7 +13,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Synthetic Healthcare Claim Documents for Extraction Testing | Aginor</title>
-<meta name="description" content="Synthetic EOBs, CMS-1500s, UB-04s, and remittances with deterministic ground truth. Never derived from customer data. Send one hard claim document, get labeled variants back in about 48 hours.">
+<meta name="description" content="Synthetic EOBs, CMS-1500s, UB-04s, and remittances with deterministic ground truth. Never derived from customer data. Labeled variants in about 48 hours.">
 <meta name="keywords" content="synthetic EOB documents, CMS-1500 test data, UB-04 extraction, remittance extraction testing, healthcare RCM document AI, claims extraction accuracy, synthetic healthcare documents, labeled claims test data">
 <link rel="canonical" href="https://www.aginor.ai/healthcare/">
 
@@ -157,7 +157,7 @@
     <div class="proof">
       <div class="proof-inner">
         <h2>The same engine broke five frontier models on insurance documents.</h2>
-        <p>Healthcare runs on the generation engine we built for insurance: config-driven fuzzing with deterministic, correct-by-construction ground truth. At max difficulty on the insurance corpus, every frontier model we tested fabricated values at 3 to 6x normal rates. GPT-5.4 read a $42.0M revenue line and reported $21.65M. Insurance is where the prebuilt template library is deepest today; healthcare runs clone-and-variants, building around the documents you send.</p>
+        <p>Healthcare runs on the generation engine we built for insurance: config-driven fuzzing with deterministic, correct-by-construction ground truth. On the insurance corpus, every frontier model we tested fabricated under 1% of numeric values on clean documents and more than 6% on the hardest tiers. The OpenAI flagships passed 17%. GPT-5.4 read a $42.0M revenue line and reported $21.65M. Insurance is where the prebuilt template library is deepest today; healthcare runs clone-and-variants, building around the documents you send.</p>
         <p>Why not have an LLM draft synthetic EOBs? Because hard cases have to stay internally consistent: line items that sum, values that agree across the claim, labels that are right every time. LLM generation can't guarantee any of that. Correct-by-construction generation can.</p>
         <div class="proof-facts">
           <span>148 adversarial documents</span>

@@ -21,7 +21,6 @@ Key facts:
 
 - [Nightmare extraction test](https://www.aginor.ai/extraction-test/): five frontier models on 148 adversarial insurance documents; GPT-5.4 and GPT-5.5 hallucinate numeric values at 2 to 3 times the rate of Anthropic and Google models at matched default effort
 - [Methodology](https://www.aginor.ai/extraction-test-methodology/): how the Nightmare numbers are made, including universe construction, tolerance, the recall view, and the v0 to v1 fixes
-- [Anthropic loss-run finding](https://www.aginor.ai/anthropic-loss-runs/): Opus 4.7 and Sonnet 4.6 fabricate non-zero reserves for closed claims at 3 to 5x the rate of the other frontier models on the hardest packets
 
 ## External
 
