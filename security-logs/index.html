@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PDYCSY9R8Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PDYCSY9R8Z');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synthetic Security Logs for Detection Testing | Aginor</title>
+<meta name="description" content="Synthetic Okta System Log scenarios with deterministic ground truth. Attack streams, false-positive noise, and answer keys for detections and AI SOC agents.">
+<meta name="keywords" content="synthetic security logs, Okta System Log test data, AI SOC agent evaluation, detection engineering test data, synthetic Okta events, attack scenario generation, false positive testing, MITRE ATT&CK scenarios">
+<link rel="canonical" href="https://www.aginor.ai/security-logs/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Synthetic Security Logs for Detection Testing | Aginor">
+<meta property="og:description" content="Okta System Log scenarios with deterministic ground truth. Attacks under 0.2% of volume, false-positive noise at 25%, and the answer key attached. For detection teams and AI SOC agents.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aginor.ai/security-logs/">
+<meta property="og:site_name" content="Aginor">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Synthetic Security Logs for Detection Testing | Aginor">
+<meta name="twitter:description" content="Okta System Log scenarios with deterministic ground truth. Attack streams, false-positive noise, and investigation answers attached.">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Aginor", "item": "https://www.aginor.ai/"},
+    {"@type": "ListItem", "position": 2, "name": "Security logs", "item": "https://www.aginor.ai/security-logs/"}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Synthetic Okta System Log scenario test data",
+  "serviceType": "Synthetic test data generation",
+  "url": "https://www.aginor.ai/security-logs/",
+  "description": "Synthetic Okta System Log scenarios with deterministic ground truth: 42 scenarios mapped to MITRE ATT&CK, about 50,000 events per stream, attacks under 0.2% of volume, false-positive noise, and investigation answers attached. For testing detections and AI SOC agents.",
+  "provider": {"@type": "Organization", "name": "Aginor", "url": "https://www.aginor.ai"},
+  "audience": {"@type": "Audience", "audienceType": "Detection engineering teams and AI SOC agent builders"}
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<div class="page">
+  <nav class="site-nav">
+    <a href="/" class="logo">AGINOR</a>
+    <div class="nav-links">
+      <a href="/insurance/">Insurance</a>
+      <a href="/healthcare/">Healthcare</a>
+      <a href="/security-logs/" class="current">Security logs</a>
+      <a href="/extraction-test/">Extraction test</a>
+      <a href="mailto:tim@aginor.ai" class="nav-contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="kicker-line">For detection teams and AI SOC agents</p>
+    <h1>Synthetic security logs with <em>ground truth built in.</em></h1>
+    <p class="lede">Okta System Log streams with attacks, false-positive noise, and a realistic benign baseline. Deterministically generated, so every stream ships with the answer key: which alerts are real, which are noise, and what actually happened.</p>
+    <div class="hero-actions">
+      <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Security%20log%20scenarios&body=Hi%20Tim%2C%0A%0AI'd%20like%20the%20security%20log%20scenario%20catalog.%0A%0AWhat%20we're%20testing%20(detections%20%2F%20AI%20agent%20%2F%20playbooks)%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-primary">Email for the catalog</a>
+      <a href="#catalog" class="btn btn-ghost">See what's in it</a>
+    </div>
+    <p class="hero-aside">No forms. The full 42-scenario catalog comes back by reply.</p>
+  </section>
+
+  <!-- The catalog -->
+  <section id="catalog">
+    <header class="sect-head">
+      <span class="sect-label">The catalog</span>
+    </header>
+    <h2 class="section-title">42 scenarios across four categories, each mapped to MITRE ATT&amp;CK.</h2>
+    <div class="stat-row">
+      <div class="stat"><span class="n">42</span><span class="l">scenario catalog</span></div>
+      <div class="stat"><span class="n">33</span><span class="l">false-positive patterns</span></div>
+      <div class="stat"><span class="n">9</span><span class="l">external data sources</span></div>
+    </div>
+    <p class="section-lede">Each scenario generates a full stream, not a snippet: a benign baseline of everyday auth traffic, false positives layered in, and the attack itself a sliver of the volume. Multi-phase kill chains like Scattered Spider and insider threat escalation run end to end today, and the password spray scenario runs with three MFA-path variants. The rest of the catalog is configuration on the same pattern engine, which works from the full Okta event type catalog of 1,025 types.</p>
+
+    <div class="tag-label">Categories</div>
+    <div class="tag-row">
+      <span class="vtag">Direct Okta attacks (18)</span>
+      <span class="vtag">SSO-visible downstream (12)</span>
+      <span class="vtag">Absence detection (7)</span>
+      <span class="vtag">Multi-phase kill chains (5)</span>
+    </div>
+    <div class="tag-label">Example scenarios</div>
+    <div class="tag-row">
+      <span class="vtag">Password spray</span>
+      <span class="vtag">MFA fatigue</span>
+      <span class="vtag">Help desk social engineering</span>
+      <span class="vtag">Federation backdoor</span>
+      <span class="vtag">AWS role escalation via SSO</span>
+      <span class="vtag">Golden SAML bypass</span>
+      <span class="vtag">Ghost sessions</span>
+      <span class="vtag">Scattered Spider full chain</span>
+      <span class="vtag">Insider threat escalation</span>
+    </div>
+  </section>
+
+  <!-- What makes it hard -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">What makes it hard</span>
+    </header>
+    <h2 class="section-title">Your agent can't pattern-match its way through.</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>Attacks are needles, not haystacks</h3>
+        <p>In a default stream the malicious handful sits inside tens of thousands of ordinary logins, MFA checks, and admin routine. Stream size and attack share are config values, so you decide how deep the needle is buried.</p>
+      </div>
+      <div class="problem-card">
+        <h3>A quarter of the volume looks like an attack</h3>
+        <p>33 false-positive patterns mimic every attack category: travel failures, push-deny-then-approve, help desk resets, VPN IP hops. Same event types as the real thing. The difference is always contextual.</p>
+      </div>
+      <div class="problem-card">
+        <h3>No structural tells</h3>
+        <p>Attack events share the same structure, IDs, and transaction shapes as benign events. No round-number timestamps, no obviously evil names, and attacker IPs overlap legitimate infrastructure. If your agent finds the attack, it found it the way an analyst would.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Sometimes the signal is absence</h3>
+        <p>Seven scenarios have no attack events to find. Golden SAML, token replay, ghost sessions: the tell is that expected Okta events are missing. Systems that only look at what's present can't solve these.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ground truth -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">Ground truth</span>
+    </header>
+    <div class="ledger">
+      <div class="ledger-label">Exhibit &middot; what ships with every stream</div>
+      <p class="ledger-headline">The answer key comes with the logs: <em>which alerts are real, which are noise, and why.</em></p>
+      <div class="ledger-rows">
+        <div class="ledger-row"><span>Events per scenario</span><span class="fill"></span><span class="val">~50,000</span></div>
+        <div class="ledger-row"><span>Attack share of total volume</span><span class="fill"></span><span class="val bad">under 0.2%</span></div>
+        <div class="ledger-row"><span>False-positive noise share</span><span class="fill"></span><span class="val">~25%</span></div>
+        <div class="ledger-row"><span>Investigation questions per kill chain, answers included</span><span class="fill"></span><span class="val">25 to 40</span></div>
+      </div>
+      <div class="ledger-note">
+        <span class="flag">Adjustable</span>
+        These are defaults, not limits. Every value above is a config setting.
+      </div>
+    </div>
+    <p class="section-lede" style="margin-top: 24px;">Generation is deterministically seeded. The same scenario re-runs identically, so you can score a new model, a rule change, or a prompt tweak against the exact same stream and know precisely what moved. No labeling step and no analyst time spent building answer keys, because the generator placed every event and wrote the answers in the same pass.</p>
+  </section>
+
+  <!-- External sources -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">External sources</span>
+    </header>
+    <h2 class="section-title">Okta logs alone can't answer every question. Nine other sources can.</h2>
+    <p class="section-lede">Real investigations cross systems: is the user still active in Workday, was the access ticketed in ServiceNow, does the AWS role match the SSO target, is that service account suspended in the NHI registry. The catalog pairs each scenario with profiles from the external systems that can confirm or deny it, so multi-source reasoning is testable, not just single-log anomaly spotting. Nine sources ship today and new ones get added on request, so if your playbooks cross a system that isn't here, ask for it.</p>
+    <div class="tag-label">Sources</div>
+    <div class="tag-row">
+      <span class="vtag">Workday</span>
+      <span class="vtag">ServiceNow</span>
+      <span class="vtag">AWS IAM</span>
+      <span class="vtag">GitHub Enterprise</span>
+      <span class="vtag">Jira</span>
+      <span class="vtag">Slack</span>
+      <span class="vtag">Google Workspace</span>
+      <span class="vtag">Salesforce</span>
+      <span class="vtag">NHI registry</span>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">How it works</span>
+    </header>
+    <div class="steps">
+      <div class="step">
+        <h4>Pick scenarios</h4>
+        <p>Choose from the catalog: direct attacks, SSO-visible downstream, absence detection, or full kill chains. We match them to what you're testing, whether that's detection rules, playbooks, or an AI agent.</p>
+      </div>
+      <div class="step">
+        <h4>The engine generates the stream</h4>
+        <p>Config-driven, deterministic, pattern-based generation. Benign baseline, false-positive noise, and the attack, all with consistent structure. Ground truth comes out in the same pass.</p>
+      </div>
+      <div class="step">
+        <h4>You score, then re-run forever</h4>
+        <p>Grade your agent or rules against the answer key. Same seed means the same stream, so every model upgrade and rule change is measured against a fixed corpus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section>
+    <div class="cta-block">
+      <h2>Start with one scenario.</h2>
+      <p>Email me and the full 42-scenario catalog comes back by reply: categories, MITRE mappings, and which external sources matter for each. Pick the one that matches what you're testing and we go from there.</p>
+      <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Security%20log%20scenarios&body=Hi%20Tim%2C%0A%0AI'd%20like%20the%20security%20log%20scenario%20catalog.%0A%0AWhat%20we're%20testing%20(detections%20%2F%20AI%20agent%20%2F%20playbooks)%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-primary">Email for the catalog</a>
+      <p class="or-line">Not on Okta? The pattern engine isn't Okta-specific, so <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Non-Okta%20log%20source">ask about your source</a>. Or write <a href="mailto:tim@aginor.ai">tim@aginor.ai</a> directly.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Aginor</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/insurance/">Insurance</a>
+      <a href="/healthcare/">Healthcare</a>
+      <a href="/extraction-test/">Extraction test</a>
+      <a href="mailto:tim@aginor.ai">Contact</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>

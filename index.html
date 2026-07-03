@@ -12,22 +12,22 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aginor | Adversarial Synthetic Data for AI Document Extraction</title>
-<meta name="description" content="The adversarial synthetic documents that broke every frontier model we tested, with ground-truth labels attached. For AI document extraction teams.">
-<meta name="keywords" content="adversarial synthetic data, AI document extraction, synthetic insurance documents, document extraction evaluation, IDP testing data, ACORD form data, adversarial training data, synthetic training data, labeled training data, synthetic evaluation data">
+<title>Aginor | Synthetic Test Data, Correct by Construction</title>
+<meta name="description" content="Synthetic documents and security logs for testing AI pipelines. Labels exact by construction, never derived from customer data, identical on every re-run.">
+<meta name="keywords" content="synthetic documents with ground truth, extraction pipeline test data, synthetic insurance documents, synthetic EOB documents, document extraction evaluation, IDP testing data, ACORD form data, CMS-1500 test data, labeled synthetic data, document AI regression testing, synthetic security logs, Okta System Log test data, AI SOC agent testing, deterministic synthetic data, correct by construction test data">
 <link rel="canonical" href="https://www.aginor.ai/">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Aginor | Adversarial Synthetic Data for AI Document Extraction">
-<meta property="og:description" content="Adversarial synthetic data for AI document extraction. The documents that broke every frontier model we tested, with ground-truth labels attached. Public benchmark + dataset on HuggingFace.">
+<meta property="og:title" content="Aginor | Synthetic Test Data, Correct by Construction">
+<meta property="og:description" content="Synthetic documents and security logs for testing AI pipelines. Labels exact by construction, never derived from customer data, identical on every re-run. The extraction test proving it is public.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.aginor.ai/">
 <meta property="og:site_name" content="Aginor">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Aginor | Adversarial Synthetic Data for AI Document Extraction">
-<meta name="twitter:description" content="Adversarial synthetic data for AI document extraction. The documents that broke every frontier model we tested, with ground-truth labels attached. Public benchmark + dataset on HuggingFace.">
+<meta name="twitter:title" content="Aginor | Synthetic Test Data, Correct by Construction">
+<meta name="twitter:description" content="Synthetic documents and security logs for testing AI pipelines. Labels exact by construction, never derived from customer data, identical on every re-run. The extraction test proving it is public.">
 
 <!-- Structured Data -->
 <script type="application/ld+json">
@@ -36,815 +36,91 @@
   "@type": "Organization",
   "name": "Aginor",
   "url": "https://www.aginor.ai",
-  "description": "Aginor builds adversarial synthetic data for AI document extraction. The synthetic documents that broke every frontier model tested, with ground-truth labels attached. Used by IDP and document extraction teams to test pipelines against adversarial inputs they can't legally source from real customer data.",
+  "description": "Aginor generates synthetic test data, correct by construction: documents for testing AI extraction pipelines and Okta System Log scenarios for testing detections and AI SOC agents. Ground truth is produced in the same pass as the data, so there is no annotation step and nothing is derived from customer data. Document difficulty is configurable up to adversarial levels that break frontier models, documented in a public extraction test.",
   "founder": {
     "@type": "Person",
     "name": "Tim Michaud",
     "jobTitle": "Founder"
   },
-  "sameAs": []
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "tim@aginor.ai",
+    "contactType": "sales"
+  },
+  "sameAs": [
+    "https://github.com/Tim-Aginor",
+    "https://huggingface.co/TimAginor"
+  ]
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #08080c;
-    --surface: #0f0f14;
-    --surface-2: #16161d;
-    --border: #1e1e28;
-    --border-hover: #2a2a38;
-    --text: #dcdce0;
-    --text-body: #a0a0aa;
-    --text-dim: #66666e;
-    --accent: #ff5722;
-    --accent-glow: rgba(255, 87, 34, 0.15);
-    --green: #00d97e;
-    --green-dim: rgba(0, 217, 126, 0.1);
-    --blue: #4a9eff;
-    --blue-dim: rgba(74, 158, 255, 0.1);
-    --mono: 'Space Mono', monospace;
-    --sans: 'Inter', -apple-system, sans-serif;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--sans);
-    line-height: 1.6;
-  }
-
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .page {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 32px;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Nav */
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    padding: 28px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: padding 0.3s, background 0.3s;
-  }
-
-  nav.scrolled {
-    padding: 16px 0;
-    background: rgba(8, 8, 12, 0.85);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    margin: 0 -32px;
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-
-  .logo {
-    font-family: var(--mono);
-    font-weight: 700;
-    font-size: 18px;
-    color: var(--text);
-    letter-spacing: -0.5px;
-  }
-
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-  }
-
-  .nav-right a {
-    font-size: 13px;
-    color: var(--text-dim);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .nav-right a:hover { color: var(--text); }
-
-  .nav-cta {
-    font-family: var(--mono) !important;
-    font-size: 12px !important;
-    color: var(--accent) !important;
-    border: 1px solid rgba(255,87,34,0.3);
-    padding: 6px 14px;
-    border-radius: 4px;
-    transition: all 0.2s !important;
-  }
-
-  .nav-cta:hover {
-    background: var(--accent-glow) !important;
-    border-color: var(--accent) !important;
-  }
-
-  /* Hero */
-  .hero {
-    padding: 100px 0 40px;
-    text-align: center;
-    position: relative;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -60px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 400px;
-    background: radial-gradient(ellipse, rgba(255, 87, 34, 0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--green);
-    background: var(--green-dim);
-    border: 1px solid rgba(0, 217, 126, 0.2);
-    padding: 6px 14px;
-    border-radius: 100px;
-    margin-bottom: 32px;
-  }
-
-  .hero-badge::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
-  }
-
-  .hero h1 {
-    font-family: var(--mono);
-    font-size: clamp(28px, 4.5vw, 48px);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -1.5px;
-    margin-bottom: 24px;
-    max-width: 740px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .hero h1 .hl {
-    background: linear-gradient(135deg, var(--accent), #ff8a50);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-sub {
-    font-size: 17px;
-    color: var(--text-body);
-    max-width: 580px;
-    margin: 0 auto 44px;
-    line-height: 1.7;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 14px 28px;
-    border-radius: 6px;
-    font-family: var(--sans);
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-  }
-
-  .btn-fire {
-    background: var(--accent);
-    color: white;
-  }
-
-  .btn-fire:hover {
-    background: #ff6d3d;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 24px rgba(255,87,34,0.25);
-  }
-
-  .btn-ghost {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--border-hover);
-    background: var(--surface);
-  }
-
-  /* Section utilities */
-  .section-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    color: var(--text-dim);
-    margin-bottom: 28px;
-  }
-
-  .section-label-center {
-    text-align: center;
-  }
-
-  /* Problem section */
-  .problem-section {
-    padding: 60px 0 80px;
-  }
-
-  .problem-section h2 {
-    font-family: var(--mono);
-    font-size: clamp(22px, 3vw, 30px);
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    margin-bottom: 40px;
-    line-height: 1.3;
-  }
-
-  .problem-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .problem-card {
-    background: var(--surface);
-    padding: 32px 28px;
-    position: relative;
-    transition: background 0.2s;
-  }
-
-  .problem-card:hover {
-    background: var(--surface-2);
-  }
-
-  .problem-card h3 {
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: var(--text);
-  }
-
-  .problem-card p {
-    font-size: 13px;
-    color: var(--text-body);
-    line-height: 1.65;
-  }
-
-  /* Benchmark stats strip */
-  .stats-section {
-    padding: 0 0 80px;
-  }
-
-  .stats-strip {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 32px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    text-align: center;
-  }
-
-  .stats-strip-lede {
-    font-family: var(--mono);
-    font-size: 15px;
-    color: var(--text);
-    line-height: 1.6;
-    margin-bottom: 18px;
-    padding: 0 12px;
-  }
-
-  .stats-strip-lede strong {
-    color: var(--accent);
-    font-weight: 700;
-  }
-
-  .stats-strip-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 6px 14px;
-    font-size: 13px;
-    color: var(--text-body);
-    padding: 0 12px;
-  }
-
-  .stats-strip-row .sep {
-    color: var(--text-dim);
-  }
-
-  .stats-strip-row a {
-    color: var(--text-body);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border-hover);
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .stats-strip-row a:hover {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  /* Verticals: expanded */
-  .vert-section {
-    padding: 0 0 80px;
-  }
-
-  .vert-cards-v2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-
-  .vert-card-v2 {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 32px 28px;
-    transition: border-color 0.2s;
-  }
-
-  .vert-card-v2:hover {
-    border-color: var(--border-hover);
-  }
-
-  .vert-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 20px;
-  }
-
-  .vert-card-v2 h3 {
-    font-family: var(--mono);
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--text);
-  }
-
-  .vert-badge {
-    font-family: var(--mono);
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 3px;
-    white-space: nowrap;
-  }
-
-  .vert-badge-orange {
-    color: var(--accent);
-    background: var(--accent-glow);
-    border: 1px solid rgba(255,87,34,0.2);
-  }
-
-  .vert-badge-blue {
-    color: var(--blue);
-    background: var(--blue-dim);
-    border: 1px solid rgba(74,158,255,0.2);
-  }
-
-  .vert-stat-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border-radius: 6px;
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-
-  .vert-stat {
-    background: var(--surface-2);
-    padding: 14px 12px;
-    text-align: center;
-  }
-
-  .vert-stat-num {
-    font-family: var(--mono);
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text);
-    display: block;
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .vert-stat-label {
-    font-size: 11px;
-    color: var(--text-dim);
-    line-height: 1.3;
-  }
-
-  .vert-desc {
-    font-size: 13px;
-    color: var(--text-body);
-    line-height: 1.6;
-    margin-bottom: 16px;
-  }
-
-  .vert-detail-label {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-    margin-top: 16px;
-  }
-
-  .vert-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .vtag {
-    font-family: var(--mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    background: var(--surface-2);
-    padding: 4px 9px;
-    border-radius: 3px;
-    border: 1px solid transparent;
-    transition: all 0.15s;
-  }
-
-  .vtag:hover {
-    border-color: var(--border-hover);
-    color: var(--text-body);
-  }
-
-  /* How it works */
-  .how-section {
-    padding: 0 0 80px;
-  }
-
-  .how-steps {
-    display: flex;
-    gap: 24px;
-    max-width: 700px;
-    margin: 0 auto;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .how-step {
-    flex: 1;
-    min-width: 180px;
-    text-align: center;
-    padding: 24px 16px;
-    position: relative;
-  }
-
-  .how-step:not(:last-child)::after {
-    content: '';
-    position: absolute;
-    top: 36px;
-    right: -14px;
-    width: 24px;
-    height: 1px;
-    background: var(--border-hover);
-  }
-
-  .step-num {
-    font-family: var(--mono);
-    font-size: 32px;
-    font-weight: 700;
-    color: var(--accent);
-    opacity: 0.5;
-    margin-bottom: 12px;
-  }
-
-  .how-step h4 {
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--text);
-  }
-
-  .how-step p {
-    font-size: 13px;
-    color: var(--text-body);
-    line-height: 1.5;
-  }
-
-  /* Numbers row */
-  .numbers-section {
-    padding: 0 0 80px;
-  }
-
-  .numbers-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .num-card {
-    background: var(--surface);
-    padding: 28px 20px;
-    text-align: center;
-    transition: background 0.2s;
-  }
-
-  .num-card:hover {
-    background: var(--surface-2);
-  }
-
-  .num-val {
-    font-family: var(--mono);
-    font-size: clamp(28px, 3.5vw, 36px);
-    font-weight: 700;
-    line-height: 1;
-    margin-bottom: 8px;
-    display: block;
-  }
-
-  .num-val-orange { color: var(--accent); }
-  .num-val-green { color: var(--green); }
-  .num-val-blue { color: var(--blue); }
-  .num-val-white { color: var(--text); }
-
-  .num-label {
-    font-size: 12px;
-    color: var(--text-dim);
-    line-height: 1.4;
-  }
-
-  /* Founder */
-  .founder-section {
-    padding: 48px 0;
-    margin-bottom: 80px;
-  }
-
-  .founder-inner {
-    max-width: 640px;
-    margin: 0 auto;
-  }
-
-  .founder-name {
-    font-family: var(--mono);
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-
-  .founder-meta {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-dim);
-    margin-bottom: 20px;
-  }
-
-  .founder-narrative {
-    font-size: 16px;
-    color: var(--text-body);
-    line-height: 1.75;
-  }
-
-  .founder-narrative strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  .founder-reach {
-    font-size: 15px;
-    color: var(--text-body);
-    line-height: 1.75;
-    margin-top: 18px;
-  }
-
-  .founder-reach a {
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(255,87,34,0.3);
-    transition: border-color 0.2s;
-  }
-
-  .founder-reach a:hover {
-    border-bottom-color: var(--accent);
-  }
-
-  /* Compliance callout */
-  .compliance-section {
-    padding: 0 0 80px;
-  }
-
-  .compliance-card {
-    max-width: 700px;
-    margin: 0 auto;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--green);
-    border-radius: 0 8px 8px 0;
-    padding: 28px 32px;
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
-  }
-
-  .compliance-icon {
-    font-family: var(--mono);
-    font-size: 24px;
-    flex-shrink: 0;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--green-dim);
-    border-radius: 8px;
-    border: 1px solid rgba(0, 217, 126, 0.15);
-  }
-
-  .compliance-content h3 {
-    font-family: var(--mono);
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 8px;
-  }
-
-  .compliance-content p {
-    font-size: 14px;
-    color: var(--text-body);
-    line-height: 1.65;
-  }
-
-  /* Bottom CTA */
-  .bottom-cta {
-    text-align: center;
-    padding: 0 0 100px;
-  }
-
-  .bottom-cta h2 {
-    font-family: var(--mono);
-    font-size: clamp(22px, 3vw, 32px);
-    font-weight: 700;
-    margin-bottom: 16px;
-    letter-spacing: -0.5px;
-  }
-
-  .bottom-cta p {
-    color: var(--text-body);
-    font-size: 15px;
-    margin-bottom: 32px;
-    max-width: 440px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .bottom-cta .btn-fire {
-    margin-bottom: 16px;
-  }
-
-  .or-email {
-    font-size: 13px;
-    color: var(--text-dim);
-    margin-top: 12px;
-  }
-
-  .or-email a {
-    color: var(--text-body);
-    text-decoration: none;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .or-email a:hover { color: var(--accent); }
-
-  footer {
-    padding: 32px 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    color: var(--text-dim);
-  }
-
-  footer a {
-    color: var(--text-dim);
-    text-decoration: none;
-    margin-left: 20px;
-    transition: color 0.2s;
-  }
-
-  footer a:hover { color: var(--accent); }
-
-  /* Animations */
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero { animation: slideUp 0.5s ease-out; }
-  .problem-section { animation: slideUp 0.5s ease-out 0.05s both; }
-  .stats-section { animation: slideUp 0.5s ease-out 0.1s both; }
-
-  /* Scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Responsive */
-  @media (max-width: 700px) {
-    .problem-grid { grid-template-columns: 1fr; }
-    .vert-cards-v2 { grid-template-columns: 1fr; }
-    .vert-stat-row { grid-template-columns: repeat(3, 1fr); }
-    .numbers-row { grid-template-columns: repeat(2, 1fr); }
-    .how-steps { flex-direction: column; align-items: center; }
-    .how-step::after { display: none !important; }
-    .hero-actions { flex-direction: column; align-items: center; }
-    .hero-actions .btn { width: 100%; max-width: 280px; justify-content: center; }
-    .nav-right a:not(.nav-cta) { display: none; }
-    .stats-strip-row { font-size: 12px; gap: 4px 10px; }
-    .compliance-card { flex-direction: column; gap: 16px; }
-    footer { flex-direction: column; gap: 12px; }
-    footer a { margin: 0 10px; }
-  }
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
 <div class="page">
-  <nav>
-    <div class="logo">AGINOR</div>
-    <div class="nav-right">
-      <a href="mailto:tim@aginor.ai">Contact</a>
+  <nav class="site-nav">
+    <a href="/" class="logo">AGINOR</a>
+    <div class="nav-links">
+      <a href="/insurance/">Insurance</a>
+      <a href="/healthcare/">Healthcare</a>
+      <a href="/security-logs/">Security logs</a>
       <a href="/extraction-test/">Extraction test</a>
-      <a href="mailto:tim@aginor.ai?subject=Aginor%20%E2%80%94%20Doc%20for%20variants&body=Hi%20Tim%2C%0A%0AI'd%20like%20to%20send%20a%20doc%20for%20variants.%0A%0ADoc%20type%20%2F%20use%20case%3A%20%0ACompany%3A%20%0A%0AThanks!" class="nav-cta">Send us a doc &rarr;</a>
+      <a href="mailto:tim@aginor.ai" class="nav-contact">Contact</a>
     </div>
   </nav>
 
   <!-- Hero -->
   <section class="hero">
-    <h1><span class="hl">Adversarial</span> synthetic data for AI document extraction</h1>
-    <p class="hero-sub">The synthetic documents that broke every frontier model we tested, with ground-truth labels attached.</p>
-    <div class="hero-actions">
-      <a href="/extraction-test/" class="btn btn-fire">See benchmark results</a>
-      <a href="https://huggingface.co/datasets/TimAginor/nightmare-extraction-test" target="_blank" rel="noopener" class="btn btn-ghost">Browse the dataset</a>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker-line">Test data for AI pipelines</p>
+        <h1>Synthetic test data,<br><span class="h1-alt">correct by construction.</span></h1>
+        <p class="lede">Documents for extraction pipelines. Security logs for detection agents. The generator places every value, so the labels are exact, nothing comes from customer data, and every re-run is identical. At max difficulty the documents break every frontier model we tested, and the test set is public.</p>
+        <div class="hero-actions">
+          <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Doc%20for%20variants&body=Hi%20Tim%2C%0A%0AI'd%20like%20to%20send%20a%20doc%20for%20variants.%0A%0ADoc%20type%20%2F%20use%20case%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-primary">Email one hard document</a>
+          <a href="/extraction-test/" class="btn btn-ghost">See the extraction test</a>
+        </div>
+        <p class="hero-aside">No forms. Send a doc and get up to 20 labeled variants back in about 48 hours. Security logs start from the <a href="/security-logs/">scenario catalog</a>.</p>
+      </div>
+      <figure class="pack">
+        <div class="stamp" aria-hidden="true">Ground truth attached</div>
+        <div class="sheet">
+          <div class="artifact-head">
+            <span class="head-label">Loss run &middot; generated</span>
+            <span class="head-meta">seed 4127 &middot; variant 12 of 20</span>
+          </div>
+          <div class="artifact-scroll">
+            <table>
+              <thead>
+                <tr><th>Claim</th><th>Status</th><th class="r">Paid</th><th class="r">Incurred</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>WC-2019-0244</td><td>Closed</td><td class="r">4,120.00</td><td class="r">4,120.00</td></tr>
+                <tr><td>WC-2020-1187</td><td>Open</td><td class="r">18,275.50</td><td class="r">20,575.50</td></tr>
+                <tr><td>GL-2021-0086</td><td>Closed</td><td class="r">1,942.16</td><td class="r">1,942.16</td></tr>
+                <tr class="artifact-total"><td colspan="3">Total incurred</td><td class="r flagged">31,206.98</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption class="artifact-note">
+            <span class="artifact-flag">Planted error</span>
+            The rows sum to 26,637.66. The generator placed the wrong total and wrote the right one into the ground truth.
+          </figcaption>
+        </div>
+      </figure>
     </div>
   </section>
 
-  <!-- The Problem -->
-  <section class="problem-section">
-    <h2>Your AI agents can't handle data that looks like what they'll actually see</h2>
+  <!-- The problem -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">The problem</span>
+    </header>
+    <h2 class="section-title">The test set you need is the one you can't build from production data.</h2>
     <div class="problem-grid">
       <div class="problem-card">
         <h3>Customer data is off-limits</h3>
@@ -852,204 +128,160 @@
       </div>
       <div class="problem-card">
         <h3>Edge cases multiply with every customer</h3>
-        <p>Every new customer brings template variants, scan quality you haven't seen, field combinations your prompt didn't anticipate. The long tail outpaces any internal labeling effort.</p>
+        <p>Every new customer brings template variants, payer formats, scan quality, and tenant behavior your prompts didn't anticipate. The long tail outpaces any internal labeling effort.</p>
       </div>
       <div class="problem-card">
         <h3>Model upgrades shift pipeline behavior</h3>
-        <p>A new frontier model drops and your numbers change. Without a fixed adversarial corpus you can re-run, you can't tell whether the upgrade helped, hurt, or broke specific document types.</p>
+        <p>A new frontier model drops and your numbers change. Without a fixed corpus you can re-run, you can't tell whether the upgrade helped, hurt, or broke specific cases.</p>
       </div>
       <div class="problem-card">
-        <h3>Schema and query ambiguity</h3>
-        <p>"Premium" means three different things across forms. Field paths don't match what the model emits. You need synthetic data built around the ambiguous cases to know whether your pipeline survives them.</p>
+        <h3>Ambiguity is the hard part</h3>
+        <p>"Premium" means three things across forms. A closed claim wears an open status. A benign login looks like an attack. Test data has to include the ambiguous cases on purpose, or you never learn whether your system survives them.</p>
       </div>
     </div>
   </section>
 
-  <!-- Benchmark stats strip -->
-  <section class="stats-section">
-    <div class="stats-strip">
-      <p class="stats-strip-lede">Every frontier model we tested hallucinated values on these documents. GPT-5.4 reported a <strong>$42M</strong> revenue figure as <strong>$21.65M</strong>.</p>
-      <div class="stats-strip-row">
-        <span>148 adversarial documents</span>
-        <span class="sep">&middot;</span>
-        <span>5 frontier models tested</span>
-        <span class="sep">&middot;</span>
-        <span>9 document categories</span>
-        <span class="sep">&middot;</span>
-        <a href="https://huggingface.co/datasets/TimAginor/nightmare-extraction-test" target="_blank" rel="noopener">Public dataset on HuggingFace</a>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- Verticals: expanded -->
-  <section class="vert-section reveal">
-    <div class="vert-cards-v2">
-      <!-- Insurance -->
-      <div class="vert-card-v2">
-        <div class="vert-header">
-          <h3>Synthetic Insurance Documents</h3>
-          <span class="vert-badge vert-badge-orange">65 patterns</span>
-        </div>
-        <div class="vert-stat-row">
-          <div class="vert-stat">
-            <span class="vert-stat-num">82</span>
-            <span class="vert-stat-label">carrier templates</span>
-          </div>
-          <div class="vert-stat">
-            <span class="vert-stat-num">19</span>
-            <span class="vert-stat-label">ACORD forms</span>
-          </div>
-          <div class="vert-stat">
-            <span class="vert-stat-num">56</span>
-            <span class="vert-stat-label">visual variants</span>
-          </div>
-        </div>
-        <p class="vert-desc">Complete document packets with ground truth at three levels: document, field, and bounding box. Loss runs, ACORD forms, SOVs, dec pages, broker narratives, and more, each rendered through 82 carrier-specific templates with 56 visual variants sourced from real reference PDFs.</p>
-
-        <div class="vert-detail-label">Pattern categories</div>
-        <div class="vert-tags">
-          <span class="vtag">Table structure</span>
-          <span class="vtag">Data formats</span>
-          <span class="vtag">Visual overlays</span>
-          <span class="vtag">PDF internals</span>
-          <span class="vtag">Scan effects</span>
-          <span class="vtag">Cross-doc inconsistency</span>
-        </div>
-        <div class="vert-detail-label">Example patterns</div>
-        <div class="vert-tags">
-          <span class="vtag">Broken CMaps</span>
-          <span class="vtag">Kerning-as-spaces</span>
-          <span class="vtag">Bezier curve borders</span>
-          <span class="vtag">Invisible OCR layers</span>
-          <span class="vtag">Merged headers</span>
-          <span class="vtag">JS-computed fields</span>
-          <span class="vtag">Reserve vs Outstanding</span>
-          <span class="vtag">Phone photo warp</span>
-          <span class="vtag">Font glyph corruption</span>
-          <span class="vtag">Mainframe print</span>
-        </div>
-        <div class="vert-detail-label">Document types</div>
-        <div class="vert-tags">
-          <span class="vtag">Loss runs</span>
-          <span class="vtag">19 ACORD forms</span>
-          <span class="vtag">SOVs</span>
-          <span class="vtag">Dec pages</span>
-          <span class="vtag">Broker narratives</span>
-          <span class="vtag">Financial statements</span>
-          <span class="vtag">Driver schedules</span>
-          <span class="vtag">Experience mods</span>
-        </div>
-      </div>
-
-      <!-- Clone-and-variants -->
-      <div class="vert-card-v2">
-        <div class="vert-header">
-          <h3>Clone-and-variants</h3>
-          <span class="vert-badge vert-badge-blue">Up to 20 per doc</span>
-        </div>
-        <div class="vert-stat-row">
-          <div class="vert-stat">
-            <span class="vert-stat-num">20</span>
-            <span class="vert-stat-label">variants per input doc</span>
-          </div>
-          <div class="vert-stat">
-            <span class="vert-stat-num">65</span>
-            <span class="vert-stat-label">adversarial patterns</span>
-          </div>
-          <div class="vert-stat">
-            <span class="vert-stat-num">48hr</span>
-            <span class="vert-stat-label">typical turnaround</span>
-          </div>
-        </div>
-        <p class="vert-desc">Send us one hard document. We send back up to 20 variants. Same layout and format you sent, with new underlying data and adversarial patterns injected so your model can't memorize what it saw in training. Ground-truth labels attached. For IDP teams that have a known edge case and want a regression suite around it.</p>
-
-        <div class="vert-detail-label">What we change</div>
-        <div class="vert-tags">
-          <span class="vtag">Data injection</span>
-          <span class="vtag">Layout preserved</span>
-          <span class="vtag">Format preserved</span>
-          <span class="vtag">Adversarial patterns</span>
-          <span class="vtag">Ground truth attached</span>
-        </div>
-        <div class="vert-detail-label">Example inputs</div>
-        <div class="vert-tags">
-          <span class="vtag">Spanish invoices</span>
-          <span class="vtag">10Q + Excel workbooks</span>
-          <span class="vtag">CSV / XLSX / PDF</span>
-          <span class="vtag">Custom doc types, most filetypes</span>
-        </div>
+  <!-- What failure looks like -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">What failure looks like</span>
+    </header>
+    <div class="ledger">
+      <div class="ledger-label">Exhibit &middot; from the public extraction test</div>
+      <p class="ledger-headline">GPT-5.4 read a <span class="num num-good">$42.0M</span> revenue line and reported <span class="num num-bad">$21.65M</span>. GPT-5.5 fabricated revenue and COGS that subtract exactly to the real gross profit.</p>
+      <div class="ledger-rows">
+        <div class="ledger-row"><span>A loss run where the claim rows don't reconcile to the totals</span><span class="fill"></span><span class="val">insurance</span></div>
+        <div class="ledger-row"><span>An EOB where line items don't sum to the paid amount</span><span class="fill"></span><span class="val">healthcare</span></div>
+        <div class="ledger-row"><span>Fabricated values constructed to pass your column-sum checks</span><span class="fill"></span><span class="val bad">documents</span></div>
+        <div class="ledger-row"><span>An attack that's 0.2% of 50,000 events while a quarter of the stream mimics one</span><span class="fill"></span><span class="val">security</span></div>
+        <div class="ledger-row"><span>Every artifact ships with exact labels, so misses like these are measurable</span><span class="fill"></span><span class="val"><a href="/extraction-test/">see the data</a></span></div>
       </div>
     </div>
   </section>
 
   <!-- How it works -->
-  <section class="how-section reveal">
-    <div class="how-steps">
-      <div class="how-step">
-        <div class="step-num">01</div>
-        <h4>Define scope</h4>
-        <p>Tell us the doc type, format variants, and edge cases that matter most for your pipeline.</p>
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">How it works</span>
+    </header>
+    <div class="steps">
+      <div class="step">
+        <h4>Send one hard case</h4>
+        <p>Email a document your pipeline misreads, or pick a scenario from the security log catalog. PDF, XLSX, CSV, scans, or Okta System Log streams.</p>
       </div>
-      <div class="how-step">
-        <div class="step-num">02</div>
-        <h4>We generate</h4>
-        <p>Our engine builds the documents or logs with the specific layout problems, format variation, and corruption you asked for.</p>
+      <div class="step">
+        <h4>The engine generates</h4>
+        <p>Config-driven, deterministic generation. Up to 20 document variants or a 50,000-event log stream, with ground truth written in the same pass as the data. Typical document turnaround is 48 hours.</p>
       </div>
-      <div class="how-step">
-        <div class="step-num">03</div>
-        <h4>You test</h4>
-        <p>Same idea as computer vision: we placed the data, so we already know what's in it. Every file comes with ground truth. No annotation step, no SME bottleneck.</p>
+      <div class="step">
+        <h4>You test, then re-run forever</h4>
+        <p>The labels are exact because the generator placed every value. No annotation step, no SME bottleneck. Same seed, same output, so every model upgrade is measured against a fixed corpus.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pathways -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">Where it's deep</span>
+    </header>
+    <div class="pathways">
+      <a href="/insurance/" class="pathway" data-tab="File &middot; Insurance">
+        <h3>Insurance carriers and MGAs</h3>
+        <p>SOVs, loss runs, ACORD forms, and full submission packets. 82 carrier templates, 19 ACORD forms, 65 adversarial patterns, with ground truth at the document, field, and bounding-box level.</p>
+        <div class="doc-list">
+          <span class="vtag">SOVs</span>
+          <span class="vtag">Loss runs</span>
+          <span class="vtag">19 ACORD forms</span>
+          <span class="vtag">Dec pages</span>
+          <span class="vtag">Full submissions</span>
+        </div>
+        <span class="go">Insurance test data</span>
+      </a>
+      <a href="/healthcare/" class="pathway" data-tab="File &middot; Healthcare">
+        <h3>Healthcare RCM teams</h3>
+        <p>EOBs, CMS-1500s, UB-04s, and remittances through the clone-and-variants workflow. HIPAA means real claims can't become your test corpus. These documents are never derived from customer data, so nothing is off-limits.</p>
+        <div class="doc-list">
+          <span class="vtag">EOBs</span>
+          <span class="vtag">CMS-1500s</span>
+          <span class="vtag">UB-04s</span>
+          <span class="vtag">Remittances</span>
+        </div>
+        <span class="go">Healthcare test data</span>
+      </a>
+      <a href="/security-logs/" class="pathway" data-tab="File &middot; Security logs">
+        <h3>Detection and AI SOC teams</h3>
+        <p>Okta System Log scenarios with attacks, false-positive noise, and a realistic benign baseline. Deterministically generated, with investigation questions and answers as the ground truth.</p>
+        <div class="doc-list">
+          <span class="vtag">Okta System Log</span>
+          <span class="vtag">Attack scenarios</span>
+          <span class="vtag">FP noise</span>
+          <span class="vtag">Kill chains</span>
+        </div>
+        <span class="go">Security log test data</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section id="extraction-test">
+    <header class="sect-head">
+      <span class="sect-label">Proof</span>
+    </header>
+    <div class="proof">
+      <div class="proof-inner">
+        <h2>The difficulty dial goes further than you need.</h2>
+        <p>Difficulty is a config value. It starts at clean digital output and ends at the Nightmare tier: 148 adversarial insurance documents across 5 levels. On the clean tier, every frontier model we tested fabricates under 1% of numeric values. On the hardest tiers, every model climbs past 6% and the OpenAI flagships pass 17%. The documents, ground truth, and scoring code are public.</p>
+        <p>It also answers a fair question: why not generate synthetic docs with an LLM? Because hard cases have to stay internally consistent. Totals that reconcile, values that agree across a 30-document packet, labels that are actually correct. LLM generation can't hold that together. A fuzzing engine with correct-by-construction ground truth can.</p>
+        <p>The security log engine runs on the same discipline: deterministic seeds, answer keys written with the stream, identical on every re-run.</p>
+        <div class="proof-facts">
+          <span>148 adversarial documents</span>
+          <span class="sep">&middot;</span>
+          <span>5 difficulty tiers</span>
+          <span class="sep">&middot;</span>
+          <span>5 frontier models tested</span>
+          <span class="sep">&middot;</span>
+          <span>9 document categories</span>
+        </div>
+        <div class="proof-links">
+          <a href="/extraction-test/" class="btn btn-primary">Read the extraction test</a>
+          <a href="https://huggingface.co/datasets/TimAginor/nightmare-extraction-test" target="_blank" rel="noopener" class="btn btn-ghost">Dataset on HuggingFace</a>
+          <a href="https://github.com/Tim-Aginor/nightmare-extraction-test" target="_blank" rel="noopener" class="btn btn-ghost">Code on GitHub</a>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Founder -->
-  <section class="founder-section reveal">
-    <div class="founder-inner">
+  <section>
+    <div class="founder">
       <div class="founder-name">Tim Michaud, Founder</div>
       <div class="founder-meta">YC Alum &middot; Previously Staff Security Eng @ Moveworks (acq. ServiceNow)</div>
-      <p class="founder-narrative">At Moveworks I spent years <strong>breaking 250+ AI agents serving Fortune 500 companies</strong> as the security eng on those rollouts. Before that I spent a decade in security research finding bugs in Apple, Chrome, and Qualcomm. Aginor came from putting those two things together: I know what production data does to agents, and I know how to generate the inputs that break them.</p>
-      <p class="founder-reach">I read every email. Reach me at <a href="mailto:tim@aginor.ai">tim@aginor.ai</a>.</p>
+      <p>At Moveworks I spent years <strong>breaking 250+ AI agents serving Fortune 500 companies</strong> as the security eng on those rollouts. Before that I spent a decade in security research finding bugs in Apple, Chrome, and Qualcomm. Aginor came from putting those two things together: I know what production data does to agents, and I know how to generate the inputs that break them.</p>
     </div>
   </section>
 
-
   <!-- Bottom CTA -->
-  <section class="bottom-cta reveal">
-    <h2>Start with one hard document</h2>
-    <p>Send us a doc your pipeline struggles with. We send back up to 20 variants with new data and adversarial patterns, ground truth attached.</p>
-    <a href="mailto:tim@aginor.ai?subject=Aginor%20%E2%80%94%20Doc%20for%20variants&body=Hi%20Tim%2C%0A%0AI'd%20like%20to%20send%20a%20doc%20for%20variants.%0A%0ADoc%20type%20%2F%20use%20case%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-fire">Send us a doc</a>
+  <section class="cta-section">
+    <div class="cta-block">
+      <h2>Start with one hard case.</h2>
+      <p>Email a document your pipeline struggles with and get up to 20 labeled variants back in about 48 hours, or ask for the 42-scenario security log catalog. Ground truth attached either way.</p>
+      <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Doc%20for%20variants&body=Hi%20Tim%2C%0A%0AI'd%20like%20to%20send%20a%20doc%20for%20variants.%0A%0ADoc%20type%20%2F%20use%20case%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-primary">Email one hard document</a>
+      <p class="or-line">Testing detections? <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Security%20log%20scenarios">Ask for the log scenario catalog</a>. Or just write <a href="mailto:tim@aginor.ai">tim@aginor.ai</a>.</p>
+    </div>
   </section>
 
-  <footer>
+  <footer class="site-footer">
     <span>&copy; 2026 Aginor</span>
-    <div>
+    <div class="foot-links">
+      <a href="/insurance/">Insurance</a>
+      <a href="/healthcare/">Healthcare</a>
+      <a href="/security-logs/">Security logs</a>
+      <a href="/extraction-test/">Extraction test</a>
       <a href="mailto:tim@aginor.ai">Contact</a>
     </div>
   </footer>
 </div>
-
-
-<script>
-// Scroll reveal
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-// Nav scroll state
-const nav = document.querySelector('nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 40);
-}, { passive: true });
-</script>
 
 </body>
 </html>

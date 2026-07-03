@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PDYCSY9R8Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-PDYCSY9R8Z');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synthetic Healthcare Claim Documents for Extraction Testing | Aginor</title>
+<meta name="description" content="Synthetic EOBs, CMS-1500s, UB-04s, and remittances with deterministic ground truth. Never derived from customer data. Labeled variants in about 48 hours.">
+<meta name="keywords" content="synthetic EOB documents, CMS-1500 test data, UB-04 extraction, remittance extraction testing, healthcare RCM document AI, claims extraction accuracy, synthetic healthcare documents, labeled claims test data">
+<link rel="canonical" href="https://www.aginor.ai/healthcare/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Synthetic Healthcare Claim Documents for Extraction Testing | Aginor">
+<meta property="og:description" content="Synthetic EOBs, CMS-1500s, UB-04s, and remittances with deterministic ground truth. Real claims can't become test corpora under HIPAA. These documents are never derived from customer data.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aginor.ai/healthcare/">
+<meta property="og:site_name" content="Aginor">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Synthetic Healthcare Claim Documents for Extraction Testing | Aginor">
+<meta name="twitter:description" content="Synthetic EOBs, CMS-1500s, UB-04s, and remittances with deterministic ground truth. Never derived from customer data.">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Aginor", "item": "https://www.aginor.ai/"},
+    {"@type": "ListItem", "position": 2, "name": "Healthcare", "item": "https://www.aginor.ai/healthcare/"}
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Synthetic healthcare claim document test data",
+  "serviceType": "Synthetic test data generation",
+  "url": "https://www.aginor.ai/healthcare/",
+  "description": "Synthetic EOBs, CMS-1500s, UB-04s, and remittances with deterministic ground truth. Real claims can't become test corpora under HIPAA. These documents are never derived from customer data, with exact labels for every field.",
+  "provider": {"@type": "Organization", "name": "Aginor", "url": "https://www.aginor.ai"},
+  "audience": {"@type": "Audience", "audienceType": "Healthcare RCM engineering and product teams"}
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<div class="page">
+  <nav class="site-nav">
+    <a href="/" class="logo">AGINOR</a>
+    <div class="nav-links">
+      <a href="/insurance/">Insurance</a>
+      <a href="/healthcare/" class="current">Healthcare</a>
+      <a href="/security-logs/">Security logs</a>
+      <a href="/extraction-test/">Extraction test</a>
+      <a href="mailto:tim@aginor.ai" class="nav-contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <p class="kicker-line">For RCM engineering and product teams</p>
+    <h1>Synthetic EOBs, CMS-1500s, and UB-04s with <em>ground truth built in.</em></h1>
+    <p class="lede">Test data for claims extraction pipelines. Real claims can't become test corpora under HIPAA. These documents are generated, never derived from customer data, with deterministic labels for every field.</p>
+    <div class="hero-actions">
+      <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Healthcare%20doc%20for%20variants&body=Hi%20Tim%2C%0A%0AI'd%20like%20to%20send%20a%20doc%20for%20variants.%0A%0ADoc%20type%20(EOB%20%2F%20CMS-1500%20%2F%20UB-04%20%2F%20remit)%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-primary">Email one hard document</a>
+      <a href="/extraction-test/" class="btn btn-ghost">See the extraction test</a>
+    </div>
+    <p class="hero-aside">No forms. Send a doc, get up to 20 labeled variants back in about 48 hours.</p>
+  </section>
+
+  <!-- The problem -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">The problem</span>
+    </header>
+    <h2 class="section-title">HIPAA means your best test cases are locked away.</h2>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>Real claims can't be test corpora</h3>
+        <p>Every hard EOB in production is PHI. You can't keep it, can't share it with a model vendor, can't check it into an eval harness. The documents you most need to test against are the ones compliance takes off the table.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Clean test sets hide the failures</h3>
+        <p>An EOB where line items don't sum to the paid amount is the failure your clean test set never catches. Payers produce documents like that every day. Test data has to include them on purpose.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Payer format sprawl</h3>
+        <p>Every payer formats EOBs and remits differently, and new variants keep coming. The long tail outpaces any internal labeling effort, and clinician labeling time is the most expensive kind.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Model upgrades shift accuracy</h3>
+        <p>A new model drops and your extraction numbers move. Without a fixed labeled corpus you can re-run, you can't tell what got better and what silently broke on specific payer formats.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What the dial generates -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">What the difficulty dial generates</span>
+    </header>
+    <div class="ledger">
+      <div class="ledger-label">Exhibit &middot; failure cases, generated on purpose</div>
+      <p class="ledger-headline">An EOB where line items don't sum to the paid amount. <em>The failure your clean test set never catches.</em></p>
+      <div class="ledger-rows">
+        <div class="ledger-row"><span>Fax-quality scans, bleed-through, handwritten annotations</span><span class="fill"></span><span class="val">scan effects</span></div>
+        <div class="ledger-row"><span>The same field wearing different labels across payer formats</span><span class="fill"></span><span class="val">ambiguity</span></div>
+        <div class="ledger-row"><span>An EOB and its remit that disagree, with ground truth recording which is right</span><span class="fill"></span><span class="val">cross-doc</span></div>
+        <div class="ledger-row"><span>Totals engineered to pass your column-sum sanity checks</span><span class="fill"></span><span class="val bad">arithmetic</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">How it works</span>
+    </header>
+    <div class="steps">
+      <div class="step">
+        <h4>Email one document</h4>
+        <p>A hard EOB, CMS-1500, UB-04, or remit. A de-identified sample or a representative template, whatever your compliance team allows. PDF, XLSX, CSV, scans.</p>
+      </div>
+      <div class="step">
+        <h4>The engine generates variants</h4>
+        <p>Up to 20 variants: same layout and format, entirely new synthetic data, difficulty dialed where you need it. No LLM anywhere in the generation path. Typical turnaround is 48 hours.</p>
+      </div>
+      <div class="step">
+        <h4>You test, then re-run forever</h4>
+        <p>Deterministic ground truth ships with every variant. No annotation queue, no clinician labeling bottleneck. The suite re-runs unchanged on every model upgrade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section>
+    <header class="sect-head">
+      <span class="sect-label">Proof</span>
+    </header>
+    <div class="proof">
+      <div class="proof-inner">
+        <h2>The same engine broke five frontier models on insurance documents.</h2>
+        <p>Healthcare runs on the generation engine we built for insurance: config-driven fuzzing with deterministic, correct-by-construction ground truth. On the insurance corpus, every frontier model we tested fabricated under 1% of numeric values on clean documents and more than 6% on the hardest tiers. The OpenAI flagships passed 17%. GPT-5.4 read a $42.0M revenue line and reported $21.65M. Insurance is where the prebuilt template library is deepest today; healthcare runs clone-and-variants, building around the documents you send.</p>
+        <p>Why not have an LLM draft synthetic EOBs? Because hard cases have to stay internally consistent: line items that sum, values that agree across the claim, labels that are right every time. LLM generation can't guarantee any of that. Correct-by-construction generation can.</p>
+        <div class="proof-facts">
+          <span>148 adversarial documents</span>
+          <span class="sep">&middot;</span>
+          <span>5 difficulty tiers</span>
+          <span class="sep">&middot;</span>
+          <span>5 frontier models tested</span>
+          <span class="sep">&middot;</span>
+          <span>public dataset and scoring code</span>
+        </div>
+        <div class="proof-links">
+          <a href="/extraction-test/" class="btn btn-primary">Read the extraction test</a>
+          <a href="https://huggingface.co/datasets/TimAginor/nightmare-extraction-test" target="_blank" rel="noopener" class="btn btn-ghost">Dataset on HuggingFace</a>
+          <a href="https://github.com/Tim-Aginor/nightmare-extraction-test" target="_blank" rel="noopener" class="btn btn-ghost">Code on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section>
+    <div class="cta-block">
+      <h2>Send the EOB that breaks your pipeline.</h2>
+      <p>Email one hard document, de-identified or representative. You get up to 20 labeled variants back, same layout, new synthetic data, ground truth attached, in about 48 hours.</p>
+      <a href="mailto:tim@aginor.ai?subject=Aginor%3A%20Healthcare%20doc%20for%20variants&body=Hi%20Tim%2C%0A%0AI'd%20like%20to%20send%20a%20doc%20for%20variants.%0A%0ADoc%20type%20(EOB%20%2F%20CMS-1500%20%2F%20UB-04%20%2F%20remit)%3A%20%0ACompany%3A%20%0A%0AThanks!" class="btn btn-primary">Email one hard document</a>
+      <p class="or-line">Prefer to write your own email? <a href="mailto:tim@aginor.ai">tim@aginor.ai</a> works.</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Aginor</span>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/insurance/">Insurance</a>
+      <a href="/security-logs/">Security logs</a>
+      <a href="/extraction-test/">Extraction test</a>
+      <a href="mailto:tim@aginor.ai">Contact</a>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
